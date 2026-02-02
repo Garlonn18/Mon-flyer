@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAW ID - L'expérience Compagnon</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- FontAwesome (pour les icônes sans SVG) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts: Nunito (Ronde et Friendly) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Configuration Tailwind pour la palette Nintendo-like -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        'nook-cream': '#FDFBF7',
+                        'nook-green': '#7FD1B9', // Menthe
+                        'nook-blue': '#7AC5CD',  // Ciel
+                        'nook-orange': '#FFB385', // Corail
+                        'nook-dark': '#5D5850',   // Texte doux
+                        'nook-card': '#FFFFFF',
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles spécifiques pour les conteneurs de graphiques (MANDATORY) */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Animations douces "Nintendo" */
+        .bounce-hover:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .tab-active {
+            background-color: #7FD1B9;
+            color: white;
+        }
+
+        body {
+            background-image: radial-gradient(#E5E0D8 15%, transparent 16%), radial-gradient(#E5E0D8 15%, transparent 16%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+    </style>
+</head>
+<body class="bg-nook-cream text-nook-dark antialiased selection:bg-nook-orange selection:text-white">
+
+    <!-- Placeholder Comments Required by Instructions -->
+    <!-- Chosen Palette: Nintendo/Animal Crossing (Cream #FDFBF7, Mint #7FD1B9, Soft Blue #7AC5CD, Coral #FFB385) -->
+    
+    <!-- Application Structure Plan: 
+         1. Hero Section: Emotional hook and branding.
+         2. Feature Explorer (Tabs): Interactive discovery of the "Free" tier features to prevent information overload.
+         3. Premium Upgrade (Comparison): Visual differentiation of the "Sérénité" pack with a focus on security.
+         4. Value Simulator (Chart.js): A financial visualization proving the value of the annual plan (37% savings).
+         5. Roadmap/Availability: CTA for app stores.
+         Why: This structure guides the user from "What is it?" to "What do I get for free?" to "Why pay?" using gamified UI elements.
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Features: Interactive Cards with FontAwesome icons (NO SVG) to mimic the app's grid menu.
+         - Comparison: Two-column layout with distinct visual weight for Premium.
+         - Data: Chart.js Bar Chart to visualize the cumulative cost saving over a year.
+         - Confirming NO SVG graphics used. NO Mermaid JS used.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+        
+        <!-- HEADER / HERO -->
+        <header class="text-center mb-16 space-y-4">
+            <div class="inline-block bg-white p-6 rounded-full shadow-lg mb-4 bounce-hover cursor-default border-4 border-nook-green">
+                <i class="fa-solid fa-paw text-6xl text-nook-green"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black text-nook-green tracking-wide uppercase drop-shadow-sm" style="text-shadow: 2px 2px 0px #fff;">
+                PAW ID
+            </h1>
+            <p class="text-xl md:text-2xl font-bold text-nook-orange bg-white inline-block px-6 py-2 rounded-full shadow-sm">
+                L'application tout-en-un pour votre compagnon
+            </p>
+            <p class="max-w-2xl mx-auto text-gray-500 mt-4 font-semibold">
+                Bienvenue dans la présentation interactive de votre futur compagnon digital. Explorez les fonctionnalités, comparez les offres et visualisez vos économies.
+            </p>
+        </header>
+
+        <!-- SECTION 1: DÉCOUVERTE (L'ESSENTIEL) -->
+        <section class="mb-20">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-black text-nook-blue mb-2">🔵 L'ESSENTIEL (100% Gratuit)</h2>
+                <p class="text-gray-600">L'offre idéale pour découvrir l'expérience PawID au quotidien. Cliquez sur les icônes pour explorer.</p>
+            </div>
+
+            <!-- Interactive Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="feature-grid">
+                <!-- Les cartes sont générées par JS pour l'interactivité -->
+            </div>
+
+            <!-- Detail View Area -->
+            <div id="feature-detail" class="mt-8 bg-white rounded-4xl p-8 shadow-xl border-4 border-gray-100 hidden transition-all duration-300">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-20 h-20 rounded-full bg-nook-blue flex items-center justify-center text-white text-3xl shadow-inner flex-shrink-0">
+                        <i id="detail-icon" class="fa-solid fa-bone"></i>
+                    </div>
+                    <div>
+                        <h3 id="detail-title" class="text-2xl font-bold text-gray-800 mb-2">Titre</h3>
+                        <p id="detail-desc" class="text-gray-600 text-lg">Description</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: LE PACK SÉRÉNITÉ (PREMIUM) -->
+        <section class="mb-20">
+            <div class="bg-gradient-to-b from-orange-50 to-white rounded-5xl p-8 md:p-12 border-4 border-nook-orange shadow-2xl relative overflow-hidden">
+                <!-- Badge Décoratif -->
+                <div class="absolute top-0 right-0 bg-nook-orange text-white font-black px-8 py-2 rounded-bl-3xl shadow-md transform translate-x-2 -translate-y-2">
+                    RECOMMANDÉ
+                </div>
+
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-black text-nook-orange mb-2">✨ LE PACK SÉRÉNITÉ</h2>
+                    <p class="text-gray-600 font-bold text-lg">La sécurité totale et le confort absolu.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Liste des avantages -->
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold text-gray-700 border-b-2 border-orange-100 pb-2">Fonctionnalités Exclusives :</h3>
+                        <ul class="space-y-4" id="premium-list">
+                            <!-- Généré par JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Simulateur Économique (Chart.js) -->
+                    <div class="bg-white rounded-4xl p-6 shadow-inner border-2 border-gray-100">
+                        <div class="text-center mb-4">
+                            <h3 class="text-lg font-bold text-gray-700">Analysez vos économies</h3>
+                            <p class="text-sm text-gray-500">Comparatif Coût Cumulé sur 1 an</p>
+                        </div>
+                        
+                        <!-- Chart Container (Strict Requirements) -->
+                        <div class="chart-container">
+                            <canvas id="savingsChart"></canvas>
+                        </div>
+
+                        <div class="mt-6 flex justify-center gap-4">
+                            <div class="text-center p-3 bg-gray-50 rounded-2xl w-1/2 border border-gray-200">
+                                <span class="block text-xs text-gray-500 uppercase font-bold">Mensuel</span>
+                                <span class="block text-xl font-black text-gray-700">3,99 €</span>
+                                <span class="block text-xs text-gray-400">/ mois</span>
+                            </div>
+                            <div class="text-center p-3 bg-nook-orange text-white rounded-2xl w-1/2 shadow-lg transform scale-110">
+                                <span class="block text-xs text-white/80 uppercase font-bold">Annuel</span>
+                                <span class="block text-xl font-black">29,99 €</span>
+                                <span class="block text-xs text-white/80">-37% d'économie</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DISPONIBILITÉ -->
+        <footer class="text-center py-12 border-t border-gray-200">
+            <h2 class="text-3xl font-black text-gray-400 mb-8">Disponible bientôt sur</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="flex items-center gap-3 bg-gray-800 text-white px-6 py-3 rounded-xl shadow-lg hover:bg-gray-700 transition bounce-hover font-bold">
+                    <i class="fa-brands fa-apple text-2xl"></i>
+                    <div class="text-left">
+                        <div class="text-xs font-light">Télécharger sur</div>
+                        <div class="text-lg leading-none">App Store</div>
+                    </div>
+                </button>
+                <button class="flex items-center gap-3 bg-gray-800 text-white px-6 py-3 rounded-xl shadow-lg hover:bg-gray-700 transition bounce-hover font-bold">
+                    <i class="fa-brands fa-google-play text-2xl"></i>
+                    <div class="text-left">
+                        <div class="text-xs font-light">DISPONIBLE SUR</div>
+                        <div class="text-lg leading-none">Google Play</div>
+                    </div>
+                </button>
+            </div>
+            <p class="mt-8 text-nook-green font-bold text-lg">Rejoignez la communauté des propriétaires sereins !</p>
+            <p class="mt-2 text-gray-400 text-sm">© 2026 PAW ID. Tous droits réservés.</p>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA STORAGE ---
+        // Stockage des données de base (Source Report)
+        const freeFeatures = [
+            { 
+                id: 'daily', 
+                icon: 'fa-bone', 
+                title: 'Gestion Quotidienne', 
+                desc: 'Suivez les repas au gramme près, lancez le chronomètre pour les promenades et suivez la courbe de poids de votre compagnon.',
+                color: 'bg-nook-blue'
+            },
+            { 
+                id: 'pet', 
+                icon: 'fa-dog', 
+                title: '1 Animal Inclus', 
+                desc: 'Créez un profil complet avec photo, nom, race et informations de base pour votre animal principal.',
+                color: 'bg-nook-green'
+            },
+            { 
+                id: 'health', 
+                icon: 'fa-syringe', 
+                title: 'Carnet de Santé', 
+                desc: 'Ne ratez plus jamais un rappel ! Notifications automatiques pour les vaccins et les traitements antiparasitaires.',
+                color: 'bg-purple-400'
+            },
+            { 
+                id: 'training', 
+                icon: 'fa-graduation-cap', 
+                title: 'Dressage Basique', 
+                desc: 'Apprentissage guidé des tours essentiels (Assis, Couché) avec suivi de progression ludique.',
+                color: 'bg-yellow-400'
+            },
+            { 
+                id: 'shop', 
+                icon: 'fa-cart-shopping', 
+                title: 'Accès Boutique', 
+                desc: 'Accédez à notre marketplace intégrée avec des suggestions intelligentes de produits adaptés à votre animal.',
+                color: 'bg-pink-400'
+            }
+        ];
+
+        const premiumFeatures = [
+            { icon: 'fa-infinity', text: '<strong>Multi-Animaux</strong> : Gestion illimitée (chiens, chats...)' },
+            { icon: 'fa-map-location-dot', text: '<strong>Carte Vétérinaire</strong> : Géolocalisation des cabinets et urgences' },
+            { icon: 'fa-bell', text: '<strong>PetAlert Connect</strong> : Publication auto de l\'alerte disparition' },
+            { icon: 'fa-shield-dog', text: '<strong>Médaillon Sécurisé</strong> : Dossier médical d\'urgence au scan' },
+            { icon: 'fa-star', text: '<strong>Dressage Expert</strong> : Tous les tours complexes + Statistiques' },
+            { icon: 'fa-ban', text: '<strong>Zéro Publicité</strong> : Expérience fluide' }
+        ];
+
+        // --- DOM ELEMENTS ---
+        const featureGrid = document.getElementById('feature-grid');
+        const featureDetail = document.getElementById('feature-detail');
+        const detailIcon = document.getElementById('detail-icon');
+        const detailTitle = document.getElementById('detail-title');
+        const detailDesc = document.getElementById('detail-desc');
+        const premiumList = document.getElementById('premium-list');
+
+        // --- INITIALIZATION ---
+
+        // 1. Render Free Features Grid
+        function renderFreeFeatures() {
+            featureGrid.innerHTML = '';
+            freeFeatures.forEach((feature, index) => {
+                const btn = document.createElement('button');
+                btn.className = `p-6 rounded-3xl bg-white shadow-md hover:shadow-xl transition-all duration-300 bounce-hover flex flex-col items-center justify-center gap-3 border-2 border-transparent hover:border-${feature.color.replace('bg-', '')}`;
+                btn.innerHTML = `
+                    <div class="w-12 h-12 rounded-full ${feature.color} text-white flex items-center justify-center text-xl">
+                        <i class="fa-solid ${feature.icon}"></i>
+                    </div>
+                    <span class="font-bold text-gray-700 text-sm md:text-base">${feature.title}</span>
+                `;
+                btn.onclick = () => showDetail(feature);
+                featureGrid.appendChild(btn);
+            });
+        }
+
+        // 2. Interaction Logic for Details
+        function showDetail(feature) {
+            // Update content
+            detailIcon.className = `fa-solid ${feature.icon}`;
+            detailIcon.parentElement.className = `w-20 h-20 rounded-full ${feature.color} flex items-center justify-center text-white text-3xl shadow-inner flex-shrink-0`;
+            detailTitle.textContent = feature.title;
+            detailDesc.textContent = feature.desc;
+
+            // Show container with animation
+            featureDetail.classList.remove('hidden');
+            featureDetail.classList.add('flex');
+            // Scroll to detail slightly if on mobile
+            if(window.innerWidth < 768) {
+                featureDetail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // 3. Render Premium List
+        function renderPremiumFeatures() {
+            premiumList.innerHTML = '';
+            premiumFeatures.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-4 p-3 bg-white rounded-2xl shadow-sm border border-gray-50';
+                li.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-nook-orange/20 text-nook-orange flex items-center justify-center flex-shrink-0 mt-1">
+                        <i class="fa-solid ${item.icon}"></i>
+                    </div>
+                    <span class="text-gray-700 text-sm md:text-base">${item.text}</span>
+                `;
+                premiumList.appendChild(li);
+            });
+        }
+
+        // 4. Chart.js Visualization (Value Simulator)
+        function initChart() {
+            const ctx = document.getElementById('savingsChart').getContext('2d');
+            
+            // Calcul des données
+            const monthlyCost = 3.99;
+            const annualCost = 29.99;
+            const annualCostMonthlyEquivalent = annualCost / 12; // ~2.50
+
+            // Projection sur 1 an (cumulatif)
+            // Mois 1 à 12
+            const labels = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+            
+            // Coût cumulé abonnement mensuel
+            const dataMonthly = labels.map((_, i) => (monthlyCost * (i + 1)).toFixed(2));
+            
+            // Coût abonnement annuel (payé en une fois, donc flat line visuelle du coût réel, ou cumulé lissé pour comparaison)
+            // Pour comparer l'économie, on montre le coût total payé à la fin de l'année
+            const dataAnnual = Array(12).fill(annualCost);
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Coût Cumulé (Paiement Mensuel)',
+                            data: dataMonthly,
+                            backgroundColor: '#E5E7EB', // Gris
+                            borderRadius: 4,
+                            order: 2
+                        },
+                        {
+                            label: 'Forfait Annuel (Prix Fixe)',
+                            data: dataAnnual,
+                            type: 'line',
+                            borderColor: '#FFB385', // Orange Nintendo
+                            backgroundColor: 'rgba(255, 179, 133, 0.2)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#FFB385',
+                            order: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Nunito', size: 12 },
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#5D5850',
+                            titleFont: { family: 'Nunito' },
+                            bodyFont: { family: 'Nunito' },
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + ' €';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Coût Total (€)' },
+                            grid: { display: false }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- EXECUTION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFreeFeatures();
+            renderPremiumFeatures();
+            initChart();
+            
+            // Ouvre le premier détail par défaut pour l'exemple
+            showDetail(freeFeatures[0]);
+        });
+
+    </script>
+</body>
+</html>
